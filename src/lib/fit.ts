@@ -29,6 +29,17 @@ export const narrativeSchema = z.object({
   missingKeywords: z.array(z.string()).max(15).optional(),
 });
 
+// Wire schemas require every key so strict structured output cannot rename or omit fields.
+export const matrixOutputSchema = matrixSchema.extend({
+  requirements: z.array(matrixSchema.shape.requirements.element.extend({ category: z.enum(FIT_CATEGORIES) })),
+});
+export const narrativeOutputSchema = narrativeSchema.extend({ missingKeywords: z.array(z.string()).max(15) });
+export function parseFitOutput<T>(schema: z.ZodType<T>, value: unknown): T {
+  const result = schema.safeParse(value);
+  if (!result.success) throw new Error('The fit check returned an incomplete result. Please try again.');
+  return result.data;
+}
+
 export type FitResult = z.infer<typeof narrativeSchema> & {
   fitScore: number;
   fitLabel: string;

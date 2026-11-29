@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { FIT_CATEGORIES, fitLabelFor, scoreCategories, scoreRequirements, verifyMissingKeywords, verifyRequirements, type Requirement } from "@/lib/fit";
+import { FIT_CATEGORIES, fitLabelFor, narrativeOutputSchema, parseFitOutput, scoreCategories, scoreRequirements, verifyMissingKeywords, verifyRequirements, type Requirement } from "@/lib/fit";
 const req = (o: Partial<Requirement>): Requirement => ({ requirement: "x", source: "", importance: "must", verdict: "met", evidence: "", reasoning: "", ...o });
 describe("fit scoring", () => {
   it("75+ is Strong fit", () => expect(fitLabelFor(75)).toBe("Strong fit"));
@@ -21,5 +21,15 @@ describe("fit scoring", () => {
   });
   it("only reports keywords stated in the posting and absent from the resume", () => {
     expect(verifyMissingKeywords(["valuation", "modeling", "Python", "AI"], "Valuation, modeling and AI experience", "Built financial modeling for retail" )).toEqual(["valuation", "AI"]);
+  });
+});
+
+describe('fit response validation', () => {
+  const result = { strengths: ['Financial analysis', 'Research', 'Communication'], gaps: [{ gap: 'VC experience', suggestion: 'Complete an investment thesis' }], resumeTips: ['Analyzed financial statements', 'Presented research findings'], behavioralQuestions: [], technicalQuestions: [], missingKeywords: [] };
+  it('accepts three string strengths and named gaps', () => {
+    expect(parseFitOutput(narrativeOutputSchema, result).strengths).toHaveLength(3);
+  });
+  it('rejects the reported object strengths and missing gaps without exposing validation details', () => {
+    expect(() => parseFitOutput(narrativeOutputSchema, { ...result, strengths: [{ text: 'Analysis' }, { text: 'Research' }, { text: 'Communication' }], gaps: undefined })).toThrow('The fit check returned an incomplete result. Please try again.');
   });
 });

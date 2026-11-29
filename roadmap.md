@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- Fix resume-match response validation and limit Admin navigation to the verified designated owner; verify the real signed-in flow.
 - Completed: investment internships now appear alongside Associate roles and qualify for existing daily source imports; added verified Friedkin and G2 MBA internships and refreshed Robinhood's existing internship with its official application link. LinkedIn itself remains excluded from automated scraping. 68 focused tests passed; all three listings verified on the public board.
 
 ## Done

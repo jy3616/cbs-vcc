@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useStudent } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { useBookmarks } from "@/lib/bookmarks";
+import { showAdminTab } from "@/lib/student";
 
 type Props = {
   /** Which page we're on, so its link reads as active. */
@@ -43,7 +44,7 @@ export function BoardNav({ current }: Props) {
       </Link>
       <Link to="/my-applications" className={link(false)}>My applications</Link>
       <Link to="/account" className={link(false)}>Account</Link>
-      {admin && <Link to="/admin" className={link(false)}>Admin</Link>}
+      {showAdminTab(user.email, !!user.email_confirmed_at, admin) && <Link to="/admin" className={link(false)}>Admin</Link>}
       <Button variant="ghost" size="sm" onClick={signOut}>Sign out</Button>
     </nav>
   );

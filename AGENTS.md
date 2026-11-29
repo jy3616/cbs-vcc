@@ -29,4 +29,5 @@
 - Board pagination slices the filtered, sorted list on the client and resets on filter or sort changes; this preserves global counts and fit ranking across pages.
 - Public board reads and daily source adapters share job-eligibility.ts for Associate-level and internship eligibility; source adapters separately enforce investment relevance so mixed company boards do not import non-investment internships.
 - Board and personal-description checks share the same server-side evidence audit and result renderer; category scores derive from verified requirements and unspecified categories stay unscored to avoid fabricated criteria.
+- Both AI fit passes use strict JSON-schema responses validated before rendering; malformed outputs become safe errors rather than leaking validation details.
 - Personal job descriptions are transient matching input, never public postings; resume uploads require text confirmation before replacing saved content to prevent parsing mistakes.

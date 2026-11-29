@@ -6,3 +6,6 @@ export const FUND_STAGES = ['pre-seed','seed','Series A','growth','multi-stage']
 export function postedDays(date: string, today: string) { return Math.max(0,Math.floor((Date.parse(today)-Date.parse(date))/86400000)); }
 export const MIN_PASSWORD_LENGTH = 8;
 export function validPassword(p: string) { return p.length >= MIN_PASSWORD_LENGTH; }
+export function showAdminTab(email: string | undefined, confirmed: boolean, admin: boolean) {
+  return confirmed && admin && email?.trim().toLowerCase() === 'joyoun27@gsb.columbia.edu';
+}
