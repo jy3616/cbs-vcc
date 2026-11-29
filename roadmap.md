@@ -1,5 +1,8 @@
 # Roadmap
 
+## Current request
+- Completed: investment internships now appear alongside Associate roles and qualify for existing daily source imports; added verified Friedkin and G2 MBA internships and refreshed Robinhood's existing internship with its official application link. LinkedIn itself remains excluded from automated scraping. 68 focused tests passed; all three listings verified on the public board.
+
 ## Done
 - Enhanced existing resume matching with confirmed upload/paste previews, private personal job-description checks, six evidence-based category scores, four fit levels, actionable gaps, and verified missing keywords; 15 focused tests pass and public mobile board has no overflow.
 - Removed the hide-expired option; public lists exclude expired jobs automatically and hourly SQL cleanup deletes confirmed expired postings.

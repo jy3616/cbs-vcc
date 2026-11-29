@@ -3,8 +3,9 @@ import { investmentRole, parseAts, parseHtml, readSource, roleKey, sourceEndpoin
 const source = { id: 'source', firm_name: 'Firm', careers_url: 'https://firm.test/careers', ats_type: 'Greenhouse', ats_board: 'firm' };
 describe('investment-only source checks', () => {
   it.each(['Associate', 'Senior Associate', 'Investment Associate', 'Senior Investment Associate'])('keeps %s on an investment team', title => expect(investmentRole(title, 'Investment')).toBe(true));
-  it.each(['Analyst', 'Principal', 'Vice President', 'MBA Intern', 'Summer Associate', 'Investment Team', 'Platform', 'Scout'])('excludes other levels: %s', title => expect(investmentRole(title, 'Investment')).toBe(false));
-  it.each(['Software Engineer', 'Sales Associate', 'Account Executive', 'Legal Associate', 'Fund Operations Analyst'])('excludes %s', title => expect(investmentRole(title, 'Investment')).toBe(false));
+  it.each(['MBA Investment Internship', 'Summer Venture Capital Intern', 'MBA Intern', 'Summer Associate'])('keeps investment internships: %s', title => expect(investmentRole(title, 'Investment')).toBe(true));
+  it.each(['Analyst', 'Principal', 'Vice President', 'Investment Team', 'Platform', 'Scout'])('excludes other levels: %s', title => expect(investmentRole(title, 'Investment')).toBe(false));
+  it.each(['Software Engineer', 'Sales Associate', 'Account Executive', 'Legal Associate', 'Fund Operations Analyst', 'Software Engineering Intern', 'Sales Intern'])('excludes %s', title => expect(investmentRole(title, 'Investment')).toBe(false));
   it('does not accept a portfolio-company generic associate', () => expect(investmentRole('Associate', 'Customer Service')).toBe(false));
   it('normalizes firm and title for duplicates', () => expect(roleKey('Firm VC', 'Senior Associate')).toBe(roleKey('firm vc', 'Senior-Associate ')));
   it.each(['https://linkedin.com/jobs/1', 'https://www.linkedin.com/jobs/1'])('never fetches LinkedIn %s', async url => {
@@ -27,8 +28,8 @@ describe('investment-only source checks', () => {
     const jobs = parseHtml({ ...source, firm_name: 'Yamaha Motor Ventures' }, '<a href="https://yamaha.test/p/1"><h2>Senior Associate</h2><ul><li class="location">Palo Alto, CA</li></ul>Apply</a>');
     expect(jobs.map(j => [j.title, j.location])).toEqual([['Senior Associate', 'Palo Alto, CA']]);
   });
-  it('excludes In-Q-Tel summer associates without treating a filtered page as a complete empty list', () => {
-    expect(() => parseHtml(source, '<p>Search Results Page 1 of 1</p><li class="iCIMS_JobCardItem"><a href="https://iqt.test/jobs/1460"><h3>Investment Summer Associate</h3></a><div class="description">Investment team</div></li>')).toThrow('No complete job list');
+  it('includes In-Q-Tel investment summer associates from a complete page', () => {
+    expect(parseHtml(source, '<p>Search Results Page 1 of 1</p><li class="iCIMS_JobCardItem"><a href="https://iqt.test/jobs/1460"><h3>Investment Summer Associate</h3></a><div class="description">Investment team</div></li>').map(job => [job.title, job.roleType])).toEqual([['Investment Summer Associate', 'Summer internship']]);
   });
   it('never expires roles using only the first iCIMS page', () => expect(() => parseHtml(source, '<p>Search Results Page 1 of 2</p><a href="https://firm.test/1">Investment Associate</a>')).toThrow('Incomplete'));
   it('reads a single structured listing and all its locations', () => {
