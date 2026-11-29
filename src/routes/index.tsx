@@ -211,7 +211,8 @@ function Board() {
       </section>
 
       <footer className="mt-14 border-t pt-6 text-sm text-muted-foreground">
-        Postings are gathered from public sources and may change. Always confirm details on the firm's site. Also check CBS Career Management Center resources.
+        <p>Postings are gathered from public sources and may change. Always confirm details on the firm's site. Also check CBS Career Management Center resources.</p>
+        <p className="mt-3">© 2026 David Youn, MBA Class of 2027. All rights reserved.</p>
       </footer>
     </div>
   );
