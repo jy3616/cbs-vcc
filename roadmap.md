@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Current request
+- Completed: checked all 36 active sources now; 28 succeeded and eight failed safely without expiring postings. Added General Atlantic's verified 2027 Summer Analyst, Class of 2028, Wavebreak opening in New York, published after this morning's six additions. The public board now shows 49 open postings, and the new card and official posting detail link were verified in the browser.
 - Implemented strict resume-match response schemas and designated-owner-only Admin navigation; 22 tests passed and preview compilation passed. Signed-in fit generation and Admin visibility remain unverified because school-account sign-in permission was declined.
 - Completed: investment internships now appear alongside Associate roles and qualify for existing daily source imports; added verified Friedkin and G2 MBA internships and refreshed Robinhood's existing internship with its official application link. LinkedIn itself remains excluded from automated scraping. 68 focused tests passed; all three listings verified on the public board.
 
